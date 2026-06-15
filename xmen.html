@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+
+        .custom-navbar {
+            background: linear-gradient(to bottom, #0d1b2a, #111a24); /* Azul muy oscuro/negro */
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2d3d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e5ff; /* Cian brillante idéntico a tu captura */
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        /* Estructura de los Dropdowns */
+        .dropdown {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Menú oculto por defecto */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #16161a;
+            min-width: 220px;
+            list-style: none;
+            border: 1px solid #2d2d34;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none; /* Se oculta */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: #b3b3b3;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #22222b;
+            color: #ffffff;
+            padding-left: 25px; /* Efecto sutil al pasar el cursor */
+        }
+
+        /* Mostrar el menú al hacer Hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           🌌 ESTILOS GENERALES Y FORMULARIO
+           ========================================== */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #0a1128;
+            color: #e6f0fa;
+            margin: 0;
+            padding: 0;
+        }
+        .main-content {
+            padding: 30px 15px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .form-container {
+            background-color: #131f3d;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            box-shadow: 0 4px 25px rgba(0, 240, 255, 0.25);
+            border: 1px solid #00b4d8;
+        }
+        h2 {
+            text-align: center;
+            color: #00f0ff;
+            margin-top: 0;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+        h3.author-tag {
+            text-align: center;
+            color: #90e0ef;
+            font-size: 1.2rem;
+            margin-top: -5px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 14px;
+            color: #90e0ef;
+            font-size: 0.95rem;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #3a506b;
+            box-sizing: border-box;
+            background-color: #0b132b;
+            color: #ffffff;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            border-color: #00f0ff;
+            outline: none;
+        }
+        textarea {
+            resize: vertical;
+            height: 90px;
+        }
+        .btn-submit {
+            background-color: #0077b6;
+            color: #ffffff;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px rgba(0, 119, 182, 0.4);
+            transition: background 0.3s, transform 0.1s;
+        }
+        .btn-submit:hover {
+            background-color: #0096c7;
+            transform: scale(1.01);
+        }
+
+        /* ==========================================
+           🎴 SECCIÓN DE TARJETAS DINÁMICAS
+           ========================================== */
+        .cards-section-title {
+            text-align: center;
+            color: #00f0ff;
+            margin-bottom: 25px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+        .character-card {
+            background-color: #131f3d;
+            border: 1px solid #3a506b;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            position: relative;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .character-card:hover {
+            transform: translateY(-5px);
+            border-color: #00f0ff;
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.2);
+        }
+        .card-image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #0b132b;
+            overflow: hidden;
+            border-bottom: 1px solid #3a506b;
+        }
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .character-card:hover .card-image-container img {
+            transform: scale(1.05);
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-header-title {
+            font-size: 1.4rem;
+            color: #00f0ff;
+            margin: 0 0 5px 0;
+            font-weight: bold;
+        }
+        .card-alias {
+            font-style: italic;
+            color: #90e0ef;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .card-meta {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            margin: 6px 0;
+        }
+        .card-body-text {
+            font-size: 0.95rem;
+            margin: 12px 0;
+            line-height: 1.5;
+            color: #cbd5e0;
+        }
+        .tags-container {
+            margin-top: 12px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #0b132b;
+            color: #00b4d8;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            border: 1px solid #3a506b;
+        }
+        .btn-delete {
+            background: rgba(11, 19, 43, 0.8);
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #ff4d4d;
+            color: #ffffff;
+        }
+        .no-data {
+            text-align: center;
+            color: #718096;
+            grid-column: 1 / -1;
+            padding: 40px;
+            background-color: #131f3d;
+            border-radius: 8px;
+            border: 1px dashed #3a506b;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="custom-navbar">
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+                    <li><a href="mostrar.html">Mostrar Hachiware</a></li>        
+                    <li><a href="captura.html">Capturar Hachiware</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 Registrar X-Men</a></li>                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+<div class="main-content">
+    
+    <div class="form-container">
+        <h2>Registro de Personajes (Examen)</h2> 
+        <h3 class="author-tag">Alexis Vladimir Mejia Morales</h3>
+        <form id="characterForm">
+            <label>Nombre del Personaje:</label>
+            <input type="text" id="nombre" placeholder="Ej. Wolverine, Killua Zoldyck, Gon Freecss, Jean Grey" required>
+
+            <label>Alias o Título:</label>
+            <input type="text" id="alias" placeholder="Ej. Logan / El Asesino Prodigio">
+
+            <label>Año de Creación / Aparición:</label>
+            <select id="anio" required>
+                <option value="">Selecciona un año...</option>
+                <script>
+                    for(let anio=1930; anio<=2026; anio++) {
+                        document.write(`<option value="${anio}">${anio}</option>`);
+                    }
+                </script>
+            </select>
+
+            <label>Descripción / Biografía corta:</label>
+            <textarea id="descripcion" placeholder="Escribe la historia o trasfondo del personaje..."></textarea>
+
+            <label>Cómics / Sagas (Separados por comas):</label>
+            <input type="text" id="comics" placeholder="Ej. Hunter Exam, Dark Phoenix, Chimera Ants">
+
+            <label>Superpoderes / Habilidades (Separados por comas):</label>
+            <input type="text" id="superpoderes" placeholder="Ej. Garras de Adamantium, Electricidad, Telepatía">
+
+            <button type="submit" class="btn-submit" id="btnSubmit">⚡ Guardar e Invocar Imagen</button>
+        </form>
+    </div>
+
+    <h3 class="cards-section-title">📊 Tarjetas con Renderizado de Personajes</h3>
+    <div class="cards-grid" id="cardsGrid"></div>
+
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<script>
+    window.deleteCharacter = function(id) {
+        if(confirm('¿Deseas remover este personaje del registro JSON?')) {
+            let characters = JSON.parse(localStorage.getItem('hxh_characters')) || [];
+            characters = characters.filter(char => char.id !== id);
+            localStorage.setItem('hxh_characters', JSON.stringify(characters));
+            loadCharacters();
+        }
+    };
+
+    const characterForm = document.getElementById('characterForm');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadCharacters);
+    } else {
+        loadCharacters();
+    }
+
+    // 🌐 CONEXIÓN ASÍNCRONA REAL CON LA API DE WIKIPEDIA
+    characterForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const nombrePersonaje = document.getElementById('nombre').value.trim();
+        
+        btnSubmit.disabled = true;
+        btnSubmit.innerText = "🔍 Buscando en la API de Wikipedia...";
+
+        // Imagen por defecto si el personaje no existe en Wikipedia
+        let imagenUrl = "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?q=80&w=500"; 
+
+        try {
+            // endpoint de la API de Wikipedia en español (puedes cambiar 'es' por 'en' si buscas cómics en inglés)
+            const urlApi = `https://es.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original&titles=${encodeURIComponent(nombrePersonaje)}&origin=*`;
+            
+            const res = await fetch(urlApi);
+            const data = await res.json();
+            
+            const paginas = data.query.pages;
+            const pageId = Object.keys(paginas)[0]; // Obtiene el ID dinámico de la respuesta de Wikipedia
+            
+            // Si la página existe y tiene una imagen asignada, la extraemos
+            if (pageId !== "-1" && paginas[pageId].original) {
+                imagenUrl = paginas[pageId].original.source;
+            } else {
+                // Intento secundario en la Wikipedia en inglés si no se encontró en español
+                const urlApiEn = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original&titles=${encodeURIComponent(nombrePersonaje)}&origin=*`;
+                const resEn = await fetch(urlApiEn);
+                const dataEn = await resEn.json();
+                const paginasEn = dataEn.query.pages;
+                const pageIdEn = Object.keys(paginasEn)[0];
+                
+                if (pageIdEn !== "-1" && paginasEn[pageIdEn].original) {
+                    imagenUrl = paginasEn[pageIdEn].original.source;
+                }
+            }
+        } catch (error) {
+            console.error("Error al conectar con Wikipedia:", error);
+        }
+
+        const newCharacter = {
+            id: Date.now(),
+            nombre: nombrePersonaje,
+            alias: document.getElementById('alias').value.trim() || 'Sin Alias',
+            anio: document.getElementById('anio').value,
+            descripcion: document.getElementById('descripcion').value.trim() || 'Sin descripción agregada.',
+            imagen: imagenUrl, 
+            comics: document.getElementById('comics').value.split(',').map(c => c.trim()).filter(c => c !== ""),
+            superpoderes: document.getElementById('superpoderes').value.split(',').map(s => s.trim()).filter(s => s !== "")
+        };
+
+        let characters = JSON.parse(localStorage.getItem('hxh_characters')) || [];
+        characters.unshift(newCharacter);
+        localStorage.setItem('hxh_characters', JSON.stringify(characters));
+
+        characterForm.reset();
+        btnSubmit.disabled = false;
+        btnSubmit.innerText = "⚡ Guardar e Invocar Imagen";
+        
+        loadCharacters();
+    });
+
+    function loadCharacters() {
+        if(!cardsGrid) return;
+        cardsGrid.innerHTML = '';
+        const characters = JSON.parse(localStorage.getItem('hxh_characters')) || [];
+
+        if (characters.length === 0) {
+            cardsGrid.innerHTML = `<div class="no-data">No hay personajes registrados. ¡Introduce uno arriba para activar la generación de imágenes!</div>`;
+            return;
+        }
+
+        characters.forEach(char => {
+            let comicsTags = char.comics.map(c => `<span class="tag">📚 ${c}</span>`).join('');
+            let poderesTags = char.superpoderes.map(s => `<span class="tag">⚡ ${s}</span>`).join('');
+
+            const cardHTML = `
+                <div class="character-card">
+                    <button class="btn-delete" onclick="window.deleteCharacter(${char.id})">✕</button>
+                    <div class="card-image-container">
+                        <img src="${char.imagen}" alt="${char.nombre}" onerror="this.src='https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?q=80&w=500'">
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-header-title">${char.nombre}</h4>
+                        <div class="card-alias">"${char.alias}"</div>
+                        <div class="card-meta"><strong>Año de Registro:</strong> ${char.anio}</div>
+                        <p class="card-body-text">${char.descripcion}</p>
+                        <div class="tags-container">
+                            ${comicsTags}
+                            ${poderesTags}
+                        </div>
+                    </div>
+                </div>
+            `;
+            cardsGrid.innerHTML += cardHTML;
+        });
+    }
+</script>
+
+</body>
+</html>

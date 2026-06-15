@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+    <style>
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212; /* Negro de fondo */
+            color: #e0e0e0; /* Gris claro para el texto */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Personalizado (Estilo segunda imagen) */
+        .custom-navbar {
+            background: linear-gradient(to bottom, #0d1b2a, #111a24); /* Azul muy oscuro/negro */
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2d3d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e5ff; /* Cian brillante idéntico a tu captura */
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        /* Estructura de los Dropdowns */
+        .dropdown {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Menú oculto por defecto */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #16161a;
+            min-width: 220px;
+            list-style: none;
+            border: 1px solid #2d2d34;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none; /* Se oculta */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: #b3b3b3;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #22222b;
+            color: #ffffff;
+            padding-left: 25px; /* Efecto sutil al pasar el cursor */
+        }
+
+        /* Mostrar el menú al hacer Hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        /* Sección de Inicio */
+        .hero-section {
+            margin-bottom: 40px;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            color: #888888;
+            font-size: 1.2rem;
+        }
+
+        /* Espacio reservado para tu contenido */
+        .user-content-area {
+            background-color: #161616;
+            border: 1px dashed #333333;
+            border-radius: 8px;
+            padding: 40px;
+            margin-top: 20px;
+            min-height: 350px;
+        }
+
+        .placeholder-text {
+            color: #555555;
+            text-align: center;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="custom-navbar">
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+                    <li><a href="mostrar.html">Mostrar Hachiware</a></li>        
+                    <li><a href="captura.html">Capturar Hachiware</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 Registrar X-Men</a></li>                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-container">
+        
+        <header class="hero-section">
+            <h1>Inicio</h1>
+            <p>Bienvenido a mi pagina principal.</p>
+        </header>
+
+        <section class="user-content-area">
+            
+            <div class="placeholder-text">
+                <center>
+                <p><h3> pagina esta echa por Alexis con ayuda de inteligencia artificial :,3</h3></p>
+                <br
+                <p><img src="https://media1.tenor.com/m/ostMGDcKfGQAAAAd/skarrsinger-skarrsinger-karmelita.gif" alt="Karmelita" width="600" height="400"></p>
+                <h4>Skarrsinger Karmelita</h4>
+                <h6>Reina de la canción de los Skarr y su guerrero más talentoso. Este elegante gobernante alguna vez tuvo la habilidad de rivalizar con la mía. En su apogeo juvenil, su voz unió a todos los Skarr a su servicio.</h6>
+                </center>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>

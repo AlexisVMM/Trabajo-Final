@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+    <link rel="stylesheet" href="pokedex.css">
+</head>
+<body class="back">
+
+    <div class="pokedex-container">
+        <h1>MAESTRO POKÉMON: ALEXIS VLADIMIR MEJIA MORALES</h1>
+        
+        <img src="https://projectpokemon.org/home/uploads/monthly_2021_01/large.eternatus.gif.9f8b8be30fc7edab33879278ceafd64f.gif" alt="Eternatus" class="top-gif">
+
+           <nav class="custom-navbar">
+
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+                    <li><a href="mostrar.html">Mostrar Hachiware</a></li>        
+                    <li><a href="captura.html">Capturar Hachiware</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 Registrar X-Men</a></li>                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+        <div class="pokedex-case">
+            
+            <div class="screen-container">
+                <div class="screen-header">
+                    <span id="pokeid" class="id-amarillo">#---</span>
+                    <span id="pokeorder" class="orden-naranja">Orden: --</span>
+                </div>
+                <div class="image-box">
+                    <img src="https://media1.tenor.com/m/p16i0D7zXjsAAAAd/jacinthe-applause.gif" alt="Pokémon Sprite" id="pokeImg" class="pokeImg">
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="pokemon" id="pokenameInput" class="placeholder">
+                <button onclick="fetchPokemon()" class="boton">BUSCAR</button>
+            </div>
+
+            <div class="data-panel">
+                <div id="pokeNameText" class="pokeimg1 text-highlight">Nombre: --</div>
+                <div id="pokeHe" class="pokeimg1">Altura: --</div>
+                <div id="pokewe" class="pokeimg1">Peso: --</div>
+                <div id="pokeType" class="pokeimg1">Tipo: --</div>
+                <div id="pokeitem" class="pokeimg1">Habilidad: --</div>
+            </div>
+
+            <div class="moves-panel">
+                <h3>MOVIMIENTOS</h3>
+                <div class="moves-grid">
+                    <div id="pokemove1" class="pokeimg1">--</div>
+                    <div id="pokemove2" class="pokeimg1">--</div>
+                    <div id="pokemove3" class="pokeimg1">--</div>
+                    <div id="pokemove4" class="pokeimg1">--</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="pokedex.js"></script>
+</body>
+</html>

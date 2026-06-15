@@ -1,0 +1,361 @@
+/* --- FUENTE PERSONALIZADA --- */
+@font-face {
+    font-family: 'BayonettaFont';
+    src: url('bayonetta-font-con-kerning.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* --- ESTILOS GENERALES Y BASE --- */
+* {
+    font-family: 'BayonettaFont', sans-serif;
+    box-sizing: border-box;
+}
+
+        .custom-navbar {
+            background: linear-gradient(to bottom, #0d1b2a, #111a24); /* Azul muy oscuro/negro */
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2d3d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e5ff; /* Cian brillante idéntico a tu captura */
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        /* Estructura de los Dropdowns */
+        .dropdown {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Menú oculto por defecto */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #16161a;
+            min-width: 220px;
+            list-style: none;
+            border: 1px solid #2d2d34;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none; /* Se oculta */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: #b3b3b3;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #22222b;
+            color: #ffffff;
+            padding-left: 25px; /* Efecto sutil al pasar el cursor */
+        }
+
+body {
+    background-color: rgb(0, 0, 0);
+    margin: 0;
+    padding: 0;
+}
+
+.Container, .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    margin: 50px auto 30px auto;
+    color: rgba(169, 0, 0, 0.542);
+    letter-spacing: 4px;
+}
+
+h3 {
+    text-align: center;
+    font-size: 20px;
+    color: rgb(145, 0, 0);
+    letter-spacing: 4px;
+}
+
+        .custom-navbar {
+            background: linear-gradient(to bottom, #0d1b2a, #111a24); /* Azul muy oscuro/negro */
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2d3d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e5ff; /* Cian brillante idéntico a tu captura */
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        /* Estructura de los Dropdowns */
+        .dropdown {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Menú oculto por defecto */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #16161a;
+            min-width: 220px;
+            list-style: none;
+            border: 1px solid #2d2d34;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none; /* Se oculta */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: #b3b3b3;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #22222b;
+            color: #ffffff;
+            padding-left: 25px; /* Efecto sutil al pasar el cursor */
+        }
+
+        /* Mostrar el menú al hacer Hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+/* --- BUSCADOR --- */
+form {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+input[type="text"] {
+    font-size: 15px;
+    padding: 10px;
+    border-radius: 0px;
+    border: solid blanchedalmond;
+    width: 200px;
+    background-color: #000;
+    color: #fff;
+}
+
+input[type="submit"] {
+    font-size: 12px;
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: double ghostwhite;
+    margin-left: 10px;
+    cursor: pointer;
+    background-color: gray;
+    color: #000;
+}
+
+input[type="submit"]:hover {
+    background-color: rgb(68, 3, 3);
+    color: white;
+}
+
+/* --- CUADRÍCULA ESTILO CARTELERA --- */
+.movies {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; 
+    gap: 25px !important; 
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    width: 100%;
+}
+
+/* Tarjeta individual con marco rojo */
+.movie {
+    background-color: #050505;
+    border: 6px solid rgb(145, 0, 0) !important; 
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.9);
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+}
+
+.movie:hover {
+    transform: scale(1.03);
+}
+
+/* Forzar tamaño de imagen idéntico para simular pósters reales */
+.movie img {
+    width: 100% !important;
+    height: 320px !important; 
+    object-fit: cover !important;
+    display: block !important;
+}
+
+/* Info del título e indicador */
+.movie-info {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: #000;
+    border-top: 2px solid rgb(145, 0, 0);
+}
+
+.movie-info h3 {
+    font-size: 0.8rem !important;
+    margin: 0 !important;
+    max-width: 75%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+    letter-spacing: 0px;
+}
+
+.movie-info span {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background-color: #111;
+}
+
+.green { color: #2ecc71; }
+.orange { color: #f39c12; }
+.red { color: #e74c3c; }
+
+/* Deslizamiento de Overview al pasar el mouse */
+.overview {
+    background-color: rgba(0, 0, 0, 0.95);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    max-height: 100%;
+    transform: translateY(102%);
+    transition: transform 0.3s ease-in-out;
+    padding: 15px;
+    color: #ddd;
+    font-size: 0.8rem;
+    overflow-y: auto;
+    line-height: 1.4;
+}
+
+.overview h3 {
+    font-size: 0.9rem !important;
+    color: rgb(145, 0, 0) !important;
+    text-align: left;
+    margin-top: 0;
+}
+
+.movie:hover .overview {
+    transform: translateY(0);
+}

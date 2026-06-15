@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+    <style>
+        :root {
+            --bg-glow: #0a0a12;
+            --neon-neon: #00f0ff; 
+            --neon-pink: #ff0055; 
+            --panel-bg: rgba(16, 16, 28, 0.9);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-glow);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+                .custom-navbar {
+            background: linear-gradient(to bottom, #0d1b2a, #111a24); /* Azul muy oscuro/negro */
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2d3d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e5ff; /* Cian brillante idéntico a tu captura */
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        /* Estructura de los Dropdowns */
+        .dropdown {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Menú oculto por defecto */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #16161a;
+            min-width: 220px;
+            list-style: none;
+            border: 1px solid #2d2d34;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none; /* Se oculta */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: #b3b3b3;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #22222b;
+            color: #ffffff;
+            padding-left: 25px; /* Efecto sutil al pasar el cursor */
+        }
+
+        /* Mostrar el menú al hacer Hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        .app-container {
+            display: flex;
+            width: 900px;
+            height: 550px;
+            background: var(--panel-bg);
+            border: 2px solid var(--neon-neon);
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* PANEL IZQUIERDO */
+        .panel-left {
+            width: 55%;
+            padding: 30px;
+            border-right: 1px solid rgba(0, 240, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            background: #141423;
+            border: 1px solid var(--neon-pink);
+            border-radius: 6px;
+            color: white;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background: var(--neon-pink);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+        }
+
+        .song-list {
+            flex: 1;
+            overflow-y: auto;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Scrollbar estilo cyberpunk */
+        .song-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .song-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.01);
+        }
+        .song-list::-webkit-scrollbar-thumb {
+            background: var(--neon-pink);
+            border-radius: 3px;
+        }
+
+        .song-item {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .song-item:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-left-color: var(--neon-neon);
+        }
+
+        .song-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .song-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .song-title {
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 320px;
+        }
+
+        .song-artist {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* PANEL DERECHO */
+        .panel-right {
+            width: 45%;
+            background: rgba(5, 5, 10, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        /* VINILO */
+        .vinyl-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin-bottom: 25px;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #333 4%, #000 5%, #111 20%, #000 30%, #111 50%, #000 70%, #111 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(0,0,0,0.9), 0 0 10px rgba(0, 240, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        .album-art {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #000;
+        }
+
+        .player-info h3 {
+            margin: 0 0 8px 0;
+            text-align: center;
+            color: var(--neon-neon);
+            font-size: 18px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            max-width: 230px;
+        }
+
+        .player-info p {
+            margin: 0;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            margin-top: 15px;
+            padding: 4px 12px;
+            background: rgba(0, 240, 255, 0.2);
+            border: 1px solid var(--neon-neon);
+            border-radius: 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-neon);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+        <nav class="custom-navbar">
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+                    <li><a href="mostrar.html">Mostrar Hachiware</a></li>        
+                    <li><a href="captura.html">Capturar Hachiware</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 Registrar X-Men</a></li>                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <audio id="audio-player"></audio>
+
+    <div class="app-container">
+        <div class="panel-left">
+            <div class="search-box">
+                <input type="text" id="artist-input" placeholder="Escribe un artista o canción (ej: Metric, Nirvana, Mitsky, etc...)">
+                <button id="search-btn">Buscar</button>
+            </div>
+            <ul class="song-list" id="tracks-container">
+                <li class="song-item" style="cursor: default; border: none;">Busca un artista o una cancion para inciar la busqueda</li>
+            </ul>
+        </div>
+
+        <div class="panel-right">
+            <div class="vinyl-container">
+                <div class="vinyl" id="vinyl-disc">
+                    <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=200" class="album-art" id="current-art">
+                </div>
+            </div>
+            <div class="player-info">
+                <h3 id="current-title">SISTEMA OFFLINE</h3>
+                <p id="current-artist">Selecciona un track</p>
+            </div>
+            <div class="status-badge" id="status">AUDIO ONLINE</div>
+        </div>
+    </div>
+
+    <script>
+        const searchBtn = document.getElementById('search-btn');
+        const artistInput = document.getElementById('artist-input');
+        const tracksContainer = document.getElementById('tracks-container');
+        
+        const audioPlayer = document.getElementById('audio-player');
+        const vinylDisc = document.getElementById('vinyl-disc');
+        const currentArt = document.getElementById('current-art');
+        const currentTitle = document.getElementById('current-title');
+        const currentArtist = document.getElementById('current-artist');
+        const statusBadge = document.getElementById('status');
+
+        // BUSCADOR DIRECTO USANDO LA API DE ITUNES (CORS habilitado de fábrica 🚀)
+        async function searchMusic() {
+            const query = artistInput.value.trim();
+            if (!query) return;
+
+            tracksContainer.innerHTML = "<li class='song-item' style='border:none;'>Cargando datos de la API...</li>";
+
+            try {
+                // Petición directa sin proxies intermediarios interesadas
+                const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=10`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error("Error al consultar iTunes.");
+
+                const data = await response.json();
+                const songs = data.results;
+
+                if (!songs || songs.length === 0) {
+                    tracksContainer.innerHTML = "<li class='song-item' style='border:none;'>No se encontraron canciones.</li>";
+                    return;
+                }
+
+                tracksContainer.innerHTML = "";
+
+                songs.forEach(song => {
+                    const li = document.createElement('li');
+                    li.classList.add('song-item');
+                    
+                    // Ajustamos el tamaño de la imagen que nos da Apple para que se vea nítida
+                    const highResCover = song.artworkUrl100.replace("100x100bb.jpg", "300x300bb.jpg");
+                    
+                    li.innerHTML = `
+                        <img src="${song.artworkUrl60}" alt="Cover">
+                        <div class="song-info">
+                            <span class="song-title">${song.trackName}</span>
+                            <span class="song-artist">${song.artistName}</span>
+                        </div>
+                    `;
+
+                    // Al hacer clic, le pasamos los datos al player
+                    li.addEventListener('click', () => {
+                        playTrack(song.trackName, song.artistName, highResCover, song.previewUrl);
+                    });
+
+                    tracksContainer.appendChild(li);
+                });
+
+            } catch (error) {
+                console.error(error);
+                tracksContainer.innerHTML = "<li class='song-item' style='border:none; color: #ff0055;'>Error de conexión con Apple Server. Reintenta.</li>";
+            }
+        }
+
+        // Cargar audio y activar interfaz reactiva
+        function playTrack(title, artist, cover, audioUrl) {
+            currentTitle.innerText = title;
+            currentArtist.innerText = artist;
+            currentArt.src = cover;
+
+            audioPlayer.src = audioUrl;
+            audioPlayer.play();
+
+            vinylDisc.classList.add('playing');
+            statusBadge.style.display = "block";
+
+            // Fondo reactivo difuminado rosa cyberpunk
+            document.body.style.background = `radial-gradient(circle, rgba(255, 0, 85, 0.2) 0%, #0a0a12 80%)`;
+        }
+
+        // Detener animación si el audio termina
+        audioPlayer.addEventListener('ended', () => {
+            vinylDisc.classList.remove('playing');
+            statusBadge.style.display = "none";
+            document.body.style.background = "var(--bg-glow)";
+        });
+
+        searchBtn.addEventListener('click', searchMusic);
+        artistInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchMusic();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* Reset general para limpiar márgenes por defecto */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fondo verde claro de la página y centrado total */
+body.back {
+    background-color: #b5fecf;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+        .custom-navbar {
+            background: linear-gradient(to bottom, #0d1b2a, #111a24); /* Azul muy oscuro/negro */
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2d3d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e5ff; /* Cian brillante idéntico a tu captura */
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        /* Estructura de los Dropdowns */
+        .dropdown {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Menú oculto por defecto */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #16161a;
+            min-width: 220px;
+            list-style: none;
+            border: 1px solid #2d2d34;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none; /* Se oculta */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: #b3b3b3;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #22222b;
+            color: #ffffff;
+            padding-left: 25px; /* Efecto sutil al pasar el cursor */
+        }
+
+        /* Mostrar el menú al hacer Hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+/* Contenedor vertical que alinea el Título, Eternatus y la Pokédex */
+.pokedex-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Estilo para tu título principal */
+h1 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 0px white;
+    text-transform: uppercase;
+}
+
+/* Animación o GIF de Eternatus arriba */
+.top-gif {
+    width: 140px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+/* Carcasa física de la Pokédex (Contenedor Rojo) */
+.pokedex-case {
+    background-color: #dc0a2d; /* Rojo clásico de Pokédex */
+    border: 6px solid #8b0000;
+    border-radius: 20px;
+    width: 100%;
+    padding: 25px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Marco de la Pantalla de la Imagen (Gris/Verde militar retro) */
+.screen-container {
+    background-color: #5c8065;
+    border: 4px solid #b0b0b0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+/* Distribución del ID (#009) y el Orden arriba de la foto */
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 4px;
+}
+
+/* El ID en amarillo grande y llamativo */
+.id-amarillo {
+    font-size: 26px; 
+    color: #f9ee60;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+    font-weight: bold;
+}
+
+/* El orden en color naranja */
+.orden-naranja {
+    font-size: 16px; 
+    color: #ff9f43;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.8);
+    font-weight: bold;
+}
+
+/* Caja interna blanca/gris donde aparece el sprite del Pokémon */
+.image-box {
+    background-color: #cbd5e1;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 180px;
+    border: 3px solid #475569;
+}
+
+/* Ajuste de la imagen del Pokémon para que no se deforme */
+.pokeImg {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Buscador e Input alineados uno al lado del otro */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+/* Tu buscador amarillo original adaptado */
+.placeholder {
+    flex: 1;
+    height: 45px;
+    font-size: 18px;
+    border-radius: 8px;
+    background-color: #f9ee60;
+    border: 2px solid #ded33a;
+    text-align: center;
+    font-weight: bold;
+    outline: none;
+    color: #1a1a1a;
+}
+
+/* Texto gris interno desaparece al escribir */
+.placeholder::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-weight: normal;
+    font-size: 16px;
+}
+
+/* Tu botón circular azul original, adaptado a los lados del input */
+.boton {
+    padding: 0 20px;
+    height: 45px;
+    background-color: #00aaf7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+    border: 2px solid #008cd1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.boton:hover {
+    background-color: #008cd1;
+}
+
+.boton:active {
+    transform: scale(0.95);
+}
+
+/* Paneles de datos oscuros para simular terminales de computadora */
+.data-panel, .moves-panel {
+    background-color: #232323;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: left;
+    border: 2px solid #444;
+    box-shadow: inset 0px 0px 10px rgba(0,0,0,0.5);
+}
+
+/* Estilo de los textos informativos (Verde fosforescente estilo retro) */
+.pokeimg1 {
+    font-size: 15px;
+    color: #51ff85; 
+    font-family: monospace;
+    margin-bottom: 6px;
+}
+
+/* Quita el margen al último elemento para evitar espacios extra */
+.pokeimg1:last-child {
+    margin-bottom: 0;
+}
+
+/* Resalte especial para la fila del Nombre */
+.text-highlight {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 17px;
+    border-bottom: 1px dashed #51ff85;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+
+/* Panel de Movimientos */
+.moves-panel h3 {
+    color: #ffffff;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 2px;
+}
+
+/* Rejilla de 2 columnas para acomodar los 4 movimientos limpiamente */
+.moves-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}

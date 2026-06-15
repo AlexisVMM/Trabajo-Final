@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.cdnfonts.com/css/subatomic-screen" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css?v=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+</head>
+<body>
+
+    <nav class="custom-navbar">
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+                    <li><a href="mostrar.html">Mostrar Hachiware</a></li>        
+                    <li><a href="captura.html">Capturar Hachiware</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 Registrar X-Men</a></li>                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="Container">
+        <h1>Pagina de Peliculas</h1>
+        <h3>Alexis Vladimir Mejia Morales</h3>
+    </div>
+
+    <form id="form">
+        <input type="text" id="search" placeholder="Clerks 2.."/>
+        <input type="submit" value="Buscar"/>     
+    </form>
+
+    <section id="main" class="movies"></section>
+
+    <script>
+        const API_URL = 'https://api.themoviedb.org/3/discover/movie?sort_by=popularity.desc&api_key=3fd2be6f0c70a2a598f084ddfb75487c&page=1';
+        const IMG_PATH = 'https://image.tmdb.org/t/p/w1280';
+        const SEARCH_API = 'https://api.themoviedb.org/3/search/movie?api_key=3fd2be6f0c70a2a598f084ddfb75487c&query=';
+
+        const main = document.getElementById('main');
+        const form = document.getElementById('form');
+        const search = document.getElementById('search');
+        
+        getMovie(API_URL);
+
+        async function getMovie(url) {
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                showMovies(data.results);
+            } catch (error) {
+                console.error("Error al obtener datos:", error);
+            }
+        }
+
+        function showMovies(movies) {
+            main.innerHTML = '';
+            movies.forEach(movie => {
+                const { title, poster_path, vote_average, overview } = movie;
+                if (!poster_path) return;
+
+                const movieEl = document.createElement('div');
+                movieEl.classList.add('movie');
+                
+                movieEl.innerHTML = `
+                    <img src="${IMG_PATH}${poster_path}" alt="${title}">
+                    <div class="movie-info">
+                        <h3>${title}</h3>
+                        <span class="${getClassByRate(vote_average)}">${vote_average.toFixed(1)}</span>
+                    </div>
+                    <div class="overview">
+                        <h3>Overview</h3>
+                        <p>${overview ? overview : 'Sin sinopsis disponible.'}</p>
+                    </div>
+                `;
+                main.appendChild(movieEl);
+            });
+        }
+
+        function getClassByRate(vote) {
+            if (vote >= 8) return 'green';
+            else if (vote >= 6) return 'orange';
+            else return 'red';
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const searchTerm = search.value;
+            if (searchTerm && searchTerm !== '') {
+                getMovie(SEARCH_API + searchTerm);
+            } else {
+                getMovie(API_URL);
+            }
+        });
+    </script>   
+
+</body>
+</html>

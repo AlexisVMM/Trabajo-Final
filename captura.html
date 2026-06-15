@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-oscuro: #0a192f;
+            --azul-medio: #172a45;
+            --azul-componente: #30475e;
+            --azul-neon: #00f2fe;
+            --cyan-brillante: #4facfe;
+            --texto-parrafo: #e2f0f9;
+            --morado-neon: #8b5cf6;
+        }
+
+        body {
+            background-color: var(--azul-oscuro);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .custom-navbar {
+            width: 100%;
+            background-color: var(--azul-medio);
+            border-bottom: 2px solid var(--azul-componente);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            box-sizing: border-box;
+        }
+
+        .custom-navbar .brand {
+            color: var(--azul-neon);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 5px 10px;
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--azul-medio);
+            border: 1px solid var(--azul-componente);
+            list-style: none;
+            padding: 5px 0;
+            margin: 0;
+            border-radius: 4px;
+            min-width: 180px;
+            z-index: 1000;
+        }
+
+        .dropdown-menu li a {
+            color: var(--texto-parrafo);
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: var(--azul-componente);
+            color: var(--azul-neon);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--azul-neon);
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            margin: 35px 0 20px 0;
+            font-size: 26px;
+        }
+
+        .form-container {
+            background-color: var(--azul-medio);
+            border: 2px solid var(--azul-componente);
+            border-radius: 12px;
+            padding: 25px;
+            width: 95%;
+            max-width: 750px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            color: var(--cyan-brillante);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: var(--azul-oscuro);
+            border: 1.5px solid var(--azul-componente);
+            border-radius: 6px;
+            color: var(--texto-parrafo);
+            padding: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--morado-neon);
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-relacional {
+            background: linear-gradient(90deg, var(--cyan-brillante), var(--morado-neon));
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            padding: 14px;
+            font-size: 15px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-relacional:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="custom-navbar">
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+<li><a href="mostrar.html"> mostrar Hachiware</a></li>        
+<li><a href="captura.html"> capturar Hachiware</a></li>                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html"> Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html"> Cómics Marvel</a></li>
+                    <li><a href="xmen.html"> Registrar X-Men</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <h1>Captura de Datos Complejos</h1>
+
+    <div class="form-container">
+        <form id="formulario-marvel">
+            <div class="form-group">
+                <label for="nombre">Nombre Real:</label>
+                <input type="text" id="nombre" required placeholder="Ej. Peter Parker">
+            </div>
+            <div class="form-group">
+                <label for="alias">Alias / Superhéroe:</label>
+                <input type="text" id="alias" required placeholder="Ej. Spider-Man">
+            </div>
+            <div class="form-group">
+                <label for="fecha_creacion">Fecha de Creación:</label>
+                <input type="date" id="fecha_creacion" required>
+            </div>
+            <div class="form-group">
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" rows="3" required placeholder="Breve descripción del personaje..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="comics">Cómics (separados por comas):</label>
+                <input type="text" id="comics" placeholder="Ej. Amazing Spider-Man #1, Spider-Verse" required>
+            </div>
+            <div class="form-group">
+                <label for="superpoderes">Superpoderes (separados por comas):</label>
+                <input type="text" id="superpoderes" placeholder="Ej. Sentido arácnido, Trepar muros" required>
+            </div>
+
+            <button type="submit" class="btn-relacional">Guardar Personaje y Relaciones</button>
+        </form>
+    </div>
+
+    <script src="db.js"></script>
+    <script>
+        document.getElementById('formulario-marvel').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombreVal = document.getElementById('nombre').value.trim();
+            const aliasVal = document.getElementById('alias').value.trim();
+            const fechaVal = document.getElementById('fecha_creacion').value;
+            const descVal = document.getElementById('descripcion').value.trim();
+            
+            const comicsList = document.getElementById('comics').value.split(',').map(s => s.trim()).filter(Boolean);
+            const poderesList = document.getElementById('superpoderes').value.split(',').map(s => s.trim()).filter(Boolean);
+
+            db.ready.then(() => {
+                const personajeId = db.insert('c_r_o', 'personajes', {
+                    Nombre: nombreVal,
+                    Alias: aliasVal,
+                    FechaDeCreacion: fechaVal,
+                    Descripcion: descVal
+                }, 'ID');
+
+                const comics = db.get('c_r_o', 'comics');
+                const personajecomic = db.get('c_r_o', 'personajecomic');
+
+                comicsList.forEach(comicTitulo => {
+                    let comic = comics.find(c => c.Titulo.toLowerCase() === comicTitulo.toLowerCase());
+                    let comicId;
+                    if (comic) {
+                        comicId = comic.ID;
+                    } else {
+                        comicId = db.insert('c_r_o', 'comics', {
+                            Titulo: comicTitulo,
+                            AnioPublicacion: new Date().getFullYear(),
+                            Descripcion: 'Cómic agregado automáticamente'
+                        }, 'ID');
+                    }
+                    personajecomic.push({ PersonajeID: personajeId, ComicID: comicId });
+                });
+                db.saveTable('c_r_o', 'personajecomic', personajecomic);
+
+                const superpoderes = db.get('c_r_o', 'superpoderes');
+                const personajesuperpoder = db.get('c_r_o', 'personajesuperpoder');
+
+                poderesList.forEach(poderNombre => {
+                    let poder = superpoderes.find(s => s.Nombre.toLowerCase() === poderNombre.toLowerCase());
+                    let poderId;
+                    if (poder) {
+                        poderId = poder.ID;
+                    } else {
+                        poderId = db.insert('c_r_o', 'superpoderes', {
+                            Nombre: poderNombre,
+                            Descripcion: 'Poder agregado automáticamente'
+                        }, 'ID');
+                    }
+                    personajesuperpoder.push({ PersonajeID: personajeId, SuperpoderID: poderId });
+                });
+                db.saveTable('c_r_o', 'personajesuperpoder', personajesuperpoder);
+
+                window.location.href = 'relacionales01.html';
+            });
+        });
+    </script>
+</body>
+</html>

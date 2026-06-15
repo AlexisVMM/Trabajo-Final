@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Vladimir Mejia Morales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-oscuro: #0a192f;
+            --azul-medio: #172a45;
+            --azul-componente: #30475e;
+            --azul-neon: #00f2fe;
+            --cyan-brillante: #4facfe;
+            --texto-parrafo: #e2f0f9;
+        }
+
+        body {
+            background-color: var(--azul-oscuro);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 🗺️ BARRA DE NAVEGACIÓN COMPATIBLE CON TUS OTROS ARCHIVOS .html */
+        .custom-navbar {
+            width: 100%;
+            background-color: var(--azul-medio);
+            border-bottom: 2px solid var(--azul-componente);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            box-sizing: border-box;
+        }
+
+        .custom-navbar .brand {
+            color: var(--azul-neon);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 5px 10px;
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--azul-medio);
+            border: 1px solid var(--azul-componente);
+            list-style: none;
+            padding: 5px 0;
+            margin: 0;
+            border-radius: 4px;
+            min-width: 160px;
+            z-index: 1000;
+        }
+
+        .dropdown-menu li a {
+            color: var(--texto-parrafo);
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: var(--azul-componente);
+            color: var(--azul-neon);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--azul-neon);
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            margin: 25px 0 20px 0;
+            font-size: 24px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyan-brillante);
+            margin: 30px 0 10px 0;
+            font-size: 18px;
+            text-align: center;
+            width: 95%;
+            max-width: 1100px;
+        }
+
+        /* 📱 CONTENEDORES DE TABLAS FLUIDOS (ANTI-APLASTAMIENTO) */
+        .table-container {
+            width: 95%;
+            max-width: 1100px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--azul-componente);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--azul-medio);
+            min-width: 600px; /* Asegura espacio suficiente para las columnas en móvil */
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--azul-componente);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--azul-componente);
+            color: var(--azul-neon);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: rgba(48, 71, 94, 0.4);
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 20px; }
+            h2 { font-size: 15px; }
+            .custom-navbar { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+ <nav class="custom-navbar">
+        <a class="brand" href="index.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html">Hachiware</a></li>
+                    <li><a href="mostrar.html">Mostrar Hachiware</a></li>        
+                    <li><a href="captura.html">Capturar Hachiware</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatos.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 Registrar X-Men</a></li>                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Pokedex.html">Pokedex</a></li>
+                    <li><a href="Peliculas.html">Peliculas</a></li>
+                    <li><a href="trabajo-final.html"> Alex_Music</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <h1>Relaciones entre Tablas (Simulación SQL Inner Join)</h1>
+
+    <h2>🎬 Consulta Relacionada: Películas y sus Directores (INNER JOIN)</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>PeliculaID</th>
+                    <th>Título de la Película</th>
+                    <th>Año de Lanzamiento</th>
+                    <th>Director Asignado</th>
+                </tr>
+            </thead>
+            <tbody id="tablaJoin">
+                </tbody>
+        </table>
+    </div>
+
+    <h2>📦 Datos Crudos: Tabla `peliculas`</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>PeliculaID</th>
+                    <th>Título</th>
+                    <th>AnioLanzamiento</th>
+                    <th>DirectorID (Clave Foránea)</th>
+                </tr>
+            </thead>
+            <tbody id="tablaPeliculasRaw">
+                </tbody>
+        </table>
+    </div>
+
+    <h2>👨‍💼 Datos Crudos: Tabla `directores`</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>DirectorID (Clave Primaria)</th>
+                    <th>Nombre</th>
+                    <th>Nacionalidad</th>
+                    <th>FechaNacimiento</th>
+                </tr>
+            </thead>
+            <tbody id="tablaDirectoresRaw">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        // 💾 SIMULACIÓN DE LA BASE DE DATOS EN FORMATO JSON
+        const BD_JSON = {
+            directores: [
+                { DirectorID: 1, Nombre: "Christopher Nolan", Nacionalidad: "Británica", FechaNacimiento: "1970-07-30" },
+                { DirectorID: 2, Nombre: "Quentin Tarantino", Nacionalidad: "Estadounidense", FechaNacimiento: "1963-03-27" },
+                { DirectorID: 3, Nombre: "Martin Scorsese", Nacionalidad: "Estadounidense", FechaNacimiento: "1942-11-17" },
+                { DirectorID: 4, Nombre: "Steven Spielberg", Nacionalidad: "Estadounidense", FechaNacimiento: "1946-12-18" },
+                { DirectorID: 5, Nombre: "Francis Ford Coppola", Nacionalidad: "Estadounidense", FechaNacimiento: "1939-04-07" },
+                { DirectorID: 6, Nombre: "Stanley Kubrick", Nacionalidad: "Estadounidense", FechaNacimiento: "1928-07-26" },
+                { DirectorID: 7, Nombre: "Alfred Hitchcock", Nacionalidad: "Británica", FechaNacimiento: "1899-08-13" },
+                { DirectorID: 8, Nombre: "James Cameron", Nacionalidad: "Canadiense", FechaNacimiento: "1954-08-16" },
+                { DirectorID: 9, Nombre: "Peter Jackson", Nacionalidad: "Neozelandesa", FechaNacimiento: "1961-10-31" },
+                { DirectorID: 10, Nombre: "David Fincher", Nacionalidad: "Estadounidense", FechaNacimiento: "1962-08-28" }
+            ],
+            peliculas: [
+                { PeliculaID: 1, Titulo: "Inception", AnioLanzamiento: "2010", DirectorID: 1 },
+                { PeliculaID: 2, Titulo: "Pulp Fiction", AnioLanzamiento: "1994", DirectorID: 2 },
+                { PeliculaID: 3, Titulo: "Goodfellas", AnioLanzamiento: "1990", DirectorID: 3 },
+                { PeliculaID: 4, Titulo: "Jurassic Park", AnioLanzamiento: "1993", DirectorID: 4 },
+                { PeliculaID: 5, Titulo: "The Godfather", AnioLanzamiento: "1972", DirectorID: 5 },
+                { PeliculaID: 6, Titulo: "The Shining", AnioLanzamiento: "1980", DirectorID: 6 },
+                { PeliculaID: 7, Titulo: "Psycho", AnioLanzamiento: "1960", DirectorID: 7 },
+                { PeliculaID: 8, Titulo: "Titanic", AnioLanzamiento: "1997", DirectorID: 8 },
+                { PeliculaID: 9, Titulo: "The Lord of the Rings", AnioLanzamiento: "2001", DirectorID: 9 },
+                { PeliculaID: 10, Titulo: "Fight Club", AnioLanzamiento: "1999", DirectorID: 10 }
+            ]
+        };
+
+        function procesarConsultas() {
+            const tbodyJoin = document.getElementById('tablaJoin');
+            const tbodyPeliculas = document.getElementById('tablaPeliculasRaw');
+            const tbodyDirectores = document.getElementById('tablaDirectoresRaw');
+
+            // 1. EJECUTAR LA LÓGICA SIMULADA DEL INNER JOIN
+            BD_JSON.peliculas.forEach(pelicula => {
+                // Buscamos el director cuyo DirectorID coincida con el de la película
+                const directorEncontrado = BD_JSON.directores.find(dir => dir.DirectorID === pelicula.DirectorID);
+                const nombreDirector = directorEncontrado ? directorEncontrado.Nombre : "Desconocido";
+
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${pelicula.PeliculaID}</td>
+                    <td><strong>${pelicula.Titulo}</strong></td>
+                    <td>${pelicula.AnioLanzamiento}</td>
+                    <td style="color: var(--azul-neon); font-weight:600;">${nombreDirector}</td>
+                `;
+                tbodyJoin.appendChild(tr);
+            });
+
+            // 2. RENDERIZAR LA TABLA CRUDA DE PELÍCULAS
+            BD_JSON.peliculas.forEach(pelicula => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${pelicula.PeliculaID}</td>
+                    <td>${pelicula.Titulo}</td>
+                    <td>${pelicula.AnioLanzamiento}</td>
+                    <td>${pelicula.DirectorID}</td>
+                `;
+                tbodyPeliculas.appendChild(tr);
+            });
+
+            // 3. RENDERIZAR LA TABLA CRUDA DE DIRECTORES
+            BD_JSON.directores.forEach(dir => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${dir.DirectorID}</td>
+                    <td>${dir.Nombre}</td>
+                    <td>${dir.Nacionalidad}</td>
+                    <td>${dir.FechaNacimiento}</td>
+                `;
+                tbodyDirectores.appendChild(tr);
+            });
+        }
+
+        // Lanzar el renderizado al cargar la interfaz
+        document.addEventListener('DOMContentLoaded', procesarConsultas);
+    </script>
+</body>
+</html>
